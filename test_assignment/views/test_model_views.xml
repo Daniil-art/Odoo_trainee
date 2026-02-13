@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_test_model_tree" model="ir.ui.view">
+        <field name="name">test.model.tree</field>
+        <field name="model">test.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="text"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_test_model_form" model="ir.ui.view">
+        <field name="name">test.model.form</field>
+        <field name="model">test.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Task 6 -->
+                    <button name="action_create_partner" string="Create Person" type="object" 
+                            invisible="is_company == True"/>
+                    <button name="action_create_partner" string="Create Company" type="object" 
+                            invisible="is_company == False"/>
+
+                    <button name="action_open_wizard" string="CREATE PARTNER" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="text"/>
+                        <field name="check1"/>
+                        <field name="check2"/>
+                        <field name="check_all"/>
+                        <field name="is_company"/>
+                    </group>
+
+                    <!-- Task 2: show after saves why id is existing -->
+                    <group invisible="not id">
+                        <group string="Selectors">
+                            <field name="select1"/>
+                            <field name="select2"/>
+                        </group>
+                        
+                        <group string="Booleans">
+                            <!-- Task 5: сonditional visibility by select1 -->
+                            <field name="boolean1" invisible="select1 != '1' and select2 != '4'"/>
+                            <field name="boolean2" invisible="select1 != '1' and select2 != '5'"/>
+                            <field name="boolean3" invisible="select1 != '1' and select2 != '6'"/>
+                            
+                            <field name="boolean4" invisible="select1 != '2' and select2 != '4'"/>
+                            <field name="boolean5" invisible="select1 != '2' and select2 != '5'"/>
+                            <field name="boolean6" invisible="select1 != '2' and select2 != '6'"/>
+                            
+                            <field name="boolean7" invisible="select1 != '3' and select2 != '4'"/>
+                            <field name="boolean8" invisible="select1 != '3' and select2 != '5'"/>
+                            <field name="boolean9" invisible="select1 != '3' and select2 != '6'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_test_model" model="ir.actions.act_window">
+        <field name="name">L1 Test</field>
+        <field name="res_model">test.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_test_root" name="L1 Tasks"/>
+    <menuitem id="menu_test_model" parent="menu_test_root" action="action_test_model"/>
+</odoo>
