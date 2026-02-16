@@ -50,7 +50,7 @@ class TestModel(models.Model):
         elif self.check1 and self.check2:
             self.check1 = self.check2  = False
             self.text = ""
-
+    # Task 4
     @api.onchange('check1', 'check2')
     def _onchange_checks(self):
         if self.check1 and self.check2:
@@ -79,19 +79,6 @@ class TestModel(models.Model):
                 current_text = current_text.replace(val2, "").strip()
 
         self.text = current_text.replace("  ", " ")
-
-        
-    # Task 4
-    # @api.onchange('check1', 'check2')
-    # def _onchange_text_tags(self):
-    #     tags = []
-    #     if self.check1:
-    #         tags.append("[Test 1]")
-    #     if self.check2:
-    #         tags.append("{Test 2}")
-        
-    #     # clear old teg and adds new
-    #     self.text = " ".join(tags)
 
     # Task 6
     def action_create_partner(self):
