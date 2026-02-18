@@ -10,6 +10,46 @@ class TestModel(models.Model):
     check1 = fields.Boolean(string="Test 1")
     check2 = fields.Boolean(string="Test 2")
     check_all = fields.Boolean(string="Select all")
+
+
+    line_ids = fields.One2many('test.model.line', 'test_id', string="Lines")
+    # state = fields.Selection([('draft', 'Draft'), ('confirmed', 'Confirmed')], default='draft')
+
+    # 3. Statuses (Selection)
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('confirmed', 'Confirmed'),
+    ], string="Status", default='draft', required=True)
+
+    # 4. Discount (Affects all lines)
+    discount = fields.Float(string="Discount (%)", default=0.0)
+
+    # 2. Summary fields (Calculated)
+    total_quantity = fields.Integer(string="Total Items", compute="_compute_totals", store=True)
+    total_amount = fields.Float(string="Total Amount", compute="_compute_totals", store=True)
+
+    @api.depends('line_ids.subtotal', 'line_ids.quantity')
+    def _compute_totals(self):
+        for record in self:
+            # Summarize data from all lines
+            record.total_quantity = sum(line.quantity for line in record.line_ids)
+            record.total_amount = sum(line.subtotal for line in record.line_ids)
+
+    # Buttons for changing status
+    def action_confirm(self):
+        self.state = 'confirmed'
+
+    def action_draft(self):
+        self.state = 'draft'
+
+    # Task 5: Discount validation
+    @api.constrains('discount')
+    def _check_discount(self):
+        for record in self:
+            if record.discount < 0 or record.discount > 100:
+                raise models.ValidationError("Discount must be between 0 and 100!")
+
+
     
     select1 = fields.Selection([
         ('1', '1'), ('2', '2'), ('3', '3')
@@ -103,3 +143,33 @@ class TestModel(models.Model):
         'view_mode': 'form',
         'target': 'new', 
         }
+    
+class TestModelLine(models.Model):
+    _name = 'test.model.line'
+    _description = 'Test Model Line'
+
+    # Relatiobship with the parent
+    test_id = fields.Many2one('test.model', string="Parent Reference", required=True, ondelete='cascade')
+
+    # Data fields
+    product_name = fields.Char(string="Product Name", required=True)
+    quantity = fields.Integer(string="Quantity", default=1)
+    price = fields.Float(string="Price", default=0.0)
+    
+    # Calculated field of the row sum (taking into account the parent discount)
+    subtotal = fields.Float(string="Subtotal", compute="_compute_subtotal", store=True)
+
+    @api.depends('quantity', 'price', 'test_id.discount')
+    def _compute_subtotal(self):
+        for line in self:
+            # We take the discount from the parent. If there is no parent, the discount is 0.
+            disc = line.test_id.discount if line.test_id else 0.0
+            # Formula: Quantity * Price * (1 - % discount)
+            line.subtotal = line.quantity * line.price * (1 - disc / 100)
+
+    # Task 5: Validation for negative numbers
+    @api.constrains('quantity', 'price')
+    def _check_negatives(self):
+        for line in self:
+            if line.quantity < 0 or line.price < 0:
+                raise models.ValidationError("Quantity and Price cannot be negative!")
