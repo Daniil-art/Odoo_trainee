@@ -6,6 +6,21 @@ class SaleOrderLine(models.Model):
     # 1. Add a check mark to the line
     is_express = fields.Boolean(string="Express Delivery")
 
+    # Field for L4
+    express_picking_name = fields.Char(string="Express Picking", compute="_compute_express_picking")
+
+
+    def _compute_express_picking(self):
+        for line in self: 
+            # If the check mark is set and warehouse movements have already been created
+            if line.is_express and line.move_ids:
+                # Take the name of the delivery document (picking)
+                picking = line.move_ids.mapped('picking_id')
+                # If there is a delivery, we write its name, otherwise leave it blank.
+                line.express_picking_name = picking[0].name if picking else ""
+            else:
+                line.express_picking_name = ""
+
     # 2. intervene in the creation of delivery (L3)
     def _prepare_procurement_values(self, group_id=False):
         """

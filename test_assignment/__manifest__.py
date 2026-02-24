@@ -8,7 +8,9 @@
         'views/test_model_views.xml',
         'views/partner_wizard_views.xml',
         'views/res_partner_views.xml',
-        'views/sale_order_views.xml'
+        'views/sale_order_views.xml',
+        'reports/custom_invoice_report.xml',
+        'reports/sale_report_inherit.xml',
     ],
     'installable': True,
     'application': True,

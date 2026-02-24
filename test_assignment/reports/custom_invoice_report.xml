@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action Registration -->
+    <record id="action_report_custom_russian_invoice" model="ir.actions.report">
+        <field name="name">Счёт на оплату (Custom)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">test_assignment.report_custom_invoice_template</field>
+        <field name="report_file">test_assignment.report_custom_invoice_template</field>
+        <field name="print_report_name">'Счет_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- The HTML/QWeb Template itself -->
+    <template id="report_custom_invoice_template">
+        <!-- Odoo calls the template for each selected order (docs) -->
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 12px;">
+                        
+                        <!-- Block 1: Bank details (Table) -->
+                        <table class="table table-bordered table-sm" style="border: 2px solid black;">
+                            <tr>
+                                <td colspan="2" rowspan="2">
+                                    ПАO "КодБанк"<br/>
+                                    <span style="font-size: 10px;">Банк получателя</span>
+                                </td>
+                                <td>БИК</td>
+                                <td>044525225</td>
+                            </tr>
+                            <tr>
+                                <td>Сч. №</td>
+                                <td>30101810400000000225</td>
+                            </tr>
+                            <tr>
+                                <td>ИНН <span t-esc="doc.company_id.vat"/></td>
+                                <td>КПП 773601001</td>
+                                <td rowspan="2">Сч. №</td>
+                                <td rowspan="2">40702810000000000000</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <span t-esc="doc.company_id.name"/><br/>
+                                    <span style="font-size: 10px;">Получатель</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <br/>
+                        
+                        <!-- Header of invoice -->
+                        <h3 class="text-center">
+                            <b>Счёт на оплату № <span t-esc="doc.name"/> от <span t-esc="doc.date_order.strftime('%d.%m.%Y') if doc.date_order else ''"/></b>
+                        </h3>
+                        <hr style="border-top: 2px solid black;"/>
+
+                        <!-- Block 2: Supplier and Buyer -->
+                        <table style="width: 100%; margin-bottom: 20px;">
+                            <tr>
+                                <td style="width: 15%;"><b>Поставщик:</b></td>
+                                <td><span t-esc="doc.company_id.name"/>, ИНН: <span t-esc="doc.company_id.vat"/>, <span t-esc="doc.company_id.phone"/></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 15%;"><b>Покупатель:</b></td>
+                                <td><span t-esc="doc.partner_id.name"/>, <span t-esc="doc.partner_id.phone"/></td>
+                            </tr>
+                        </table>
+
+                        <!-- Block 3: Goods -->
+                        <table class="table table-bordered table-sm" style="border: 1px solid black;">
+                            <thead>
+                                <tr style="background-color: #f2f2f2;">
+                                    <th>№</th>
+                                    <th>Товары (работы, услуги)</th>
+                                    <th>Кол-во</th>
+                                    <th>Ед.изм.</th>
+                                    <th>Цена</th>
+                                    <th>Сумма</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--  Cycle by order lines -->
+                                <t t-set="line_num" t-value="1"/>
+                                <t t-foreach="doc.order_line" t-as="line">
+                                    <tr>
+                                        <td><t t-esc="line_num"/></td>
+                                        <td><span t-esc="line.product_id.name"/></td>
+                                        <td><span t-esc="line.product_uom_qty"/></td>
+                                        <td><span t-esc="line.product_uom.name"/></td>
+                                        <td><span t-esc="line.price_unit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                        <td><span t-esc="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                    <t t-set="line_num" t-value="line_num + 1"/>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Results -->
+                        <div class="row">
+                            <div class="col-8"></div>
+                            <div class="col-4">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td class="text-end"><b>Итого:</b></td>
+                                        <td class="text-end"><span t-esc="doc.amount_untaxed" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-end"><b>Всего к оплате:</b></td>
+                                        <td class="text-end"><b><span t-esc="doc.amount_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></b></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the standard sales document template -->
+    <template id="report_saleorder_document_inherit_l4" inherit_id="sale.report_saleorder_document">
+        
+        <!-- Add headings (TH) after the Description column -->
+        <xpath expr="//thead/tr/th[@name='th_description']" position="after">
+            <th name="th_express" class="text-start">Express</th>
+            <th name="th_express_picking" class="text-start">Express Picking</th>
+        </xpath>
+
+        <!-- Add the data (TD) to the strings yourself -->
+        <xpath expr="//tbody/t/tr/t/td[@name='td_name']" position="after">
+            <td class="text-start">
+                <!-- t-esc displays text. If the checkbox is set to True, display ‘Yes’, otherwise display ‘No’ -->
+                <span t-esc="'Yes' if line.is_express else 'No'"/>
+            </td>
+            <td class="text-start">
+                <!-- ВDisplaying the name of delivery service -->
+                <span t-esc="line.express_picking_name"/>
+            </td>
+        </xpath>
+
+    </template>
+</odoo>
