@@ -1,0 +1,72 @@
+/* TASK 2: Disable the red highlight on Label when a validation error occurs */
+/* Applies globally to all forms */
+.o_form_label.o_field_invalid {
+    color: var(--body-color) !important; /* Restore the default text color */
+}
+
+/* TASK 1 (Addition): Hide empty rows (leave only one, if any). 
+.o_single_line_widget {
+    .o_list_table {
+        // tr.o_empty_row {
+        //     display: none !important;
+        // }
+
+         tbody {
+     
+            tr[class*="empty_row"] {
+                display: none !important; 
+            }
+            
+   
+            tr[class*="empty_row"]:first-of-type {
+                display: table-row !important;
+                height: 35px; /*Set it to the standard height so that it looks nice.
+            }
+        }
+    }
+}*/
+
+.o_single_line_widget {
+    .o_list_table tbody {
+        /* In Odoo 18, the empty row class can be o_empty_row or o_list_empty_row. consider both */
+        /* tr.o_empty_row ~ tr.o_empty_row,
+        tr.o_list_empty_row ~ tr.o_list_empty_row {
+            display: none !important;
+        } */
+
+        tr.o_data_row:not([data-id]) ~ tr.o_data_row:not([data-id]) {
+            display: none !important;
+        }
+    }
+}
+
+/* TASK 5: Highlighting Readonly fields in Sale Order lines */
+.o_sale_order {
+    .o_list_table .o_data_row {
+        /* Looking for cells that cannot be edited */
+        td.o_readonly_modifier {
+            background-color: #e6f2ff !important; /* Light blue color */
+        }
+    }
+}
+
+/* NEW CODE START */
+/* TASK 1: Reduce the number of lines to one */
+div.o_single_line_widget {
+    table.o_list_table tbody {
+        /* We find all empty lines that come AFTER the first empty line and hide them */
+        tr.o_list_empty_row ~ tr.o_list_empty_row {
+            display: none !important;
+        }
+    }
+}
+
+/* PROBLEMS 2 and 5 (leave as is) */
+.o_form_label.o_field_invalid {
+    color: var(--body-color) !important;
+}
+.o_sale_order .o_list_table .o_data_row td.o_readonly_modifier {
+    background-color: #e6f2ff !important;
+}
+
+/* NEW CODE END*/

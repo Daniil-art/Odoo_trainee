@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="test_assignment.SystrayDate" owl="1">
+        <!-- The o_systray_item class embeds an element into the top bar design. -->
+        <div class="o_systray_item" t-on-click="onClick" style="cursor: pointer; padding: 0 10px; display: flex; align-items: center;">
+            <i class="fa fa-calendar me-1" style="font-size: 1.2em;"/>
+            <span class="fw-bold"><t t-esc="currentDate"/></span>
+        </div>
+    </t>
+</templates>

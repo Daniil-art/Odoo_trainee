@@ -54,3 +54,15 @@ class SaleOrderLine(models.Model):
             values['group_id'] = group
             
         return values
+
+    def action_open_split_wizard(self):
+        self.ensure_one()
+        return {
+            'name': 'Split Line',
+            'type': 'ir.actions.act_window',
+            'res_model': 'sale.line.split.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            # Pass the ID of the current row to the wizard
+            'context': {'default_sale_line_id': self.id}
+        }

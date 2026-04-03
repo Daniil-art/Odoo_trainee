@@ -13,3 +13,10 @@ __pycache__/
 
 # Inv
 venv/
+
+# temp Files
+
+temp
+temp_2
+
+global_view_override_copy.py

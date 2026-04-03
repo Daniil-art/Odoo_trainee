@@ -8,7 +8,15 @@
             <!-- Embed in the order line table -->
             <xpath expr="//field[@name='order_line']/list//field[@name='name']" position="after">
                 <field name="is_express"/>
+                <!-- L5 (scissors icon) -->
+                <button name="action_open_split_wizard" type="object" icon="fa-scissors" title="Split Line"/>
             </xpath>
+
+            <xpath expr="//field[@name='order_line']" position="attributes">
+                <attribute name="widget">single_line_o2m</attribute>
+                <attribute name="class" add="o_single_line_widget" separator=" "/>
+            </xpath>
+
         </field>
     </record>
 </odoo>

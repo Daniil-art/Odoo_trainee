@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Inherit the standard Odoo template -->
+    <t t-inherit="mail.ActivityListPopover" t-inherit-mode="extension" owl="1">
+        <!-- Find the place where the date or name is displayed and insert the Seller. -->
+        <xpath expr="//div[hasclass('o_activity_popover')]" position="inside">
+            <!-- Check if the record contains the user_id field (Salesperson) -->
+            <t t-if="props.record.data.user_id">
+                <div class="mt-2 p-2 bg-light border-top">
+                    <strong>Salesperson:</strong> 
+                    <t t-esc="props.record.data.user_id[1]"/> <!-- [1] takes the name instead of the ID -->
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

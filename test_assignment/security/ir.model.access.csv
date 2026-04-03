@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_test_model,test.model,model_test_model,base.group_user,1,1,1,1
 access_create_partner_wizard,create.partner.wizard,model_create_partner_wizard,base.group_user,1,1,1,1
 access_test_model_line,test.model.line,model_test_model_line,base.group_user,1,1,1,1
+access_split_wizard,sale.line.split.wizard,model_sale_line_split_wizard,base.group_user,1,1,1,1
+access_split_item,sale.line.split.item,model_sale_line_split_item,base.group_user,1,1,1,1
